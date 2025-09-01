@@ -1,0 +1,576 @@
+@import "fz.scss";
+@import "reset.scss";
+@import "theme.scss";
+@import "flex.scss";
+@import "animations.scss";
+
+$commonUnit: 20px;
+$commonHalfUnit: 10px;
+$commonBorder: 1px solid $border;
+$cardRadius: 24px;
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: "Manrope", sans-serif;
+    font-size: $large;
+    font-weight: 400;
+    font-style: normal;
+    line-height: 2;
+    letter-spacing: 0.1px;
+    color: $gray;
+    background-color: $light;
+    // background: url(../media/patterns/gplaypattern.png) repeat fixed;
+    position: relative;
+    overscroll-behavior-y: none;
+    overflow-y: auto !important;
+    overflow-x: hidden;
+}
+a {
+    font-size: inherit;
+    text-decoration: none !important;
+    color: $primary;
+    transition: color 1s ease;
+    cursor: pointer !important;
+
+    &:focus,
+    &:hover,
+    &:visited {
+        text-decoration: none;
+        outline: 0;
+    }
+
+    &:hover {
+        color: $dark;
+        text-decoration: none;
+    }
+    &.link {
+        color: $primary !important;
+    }
+}
+
+h1,
+h2,
+h3,
+h4,
+h5,
+h6 {
+    font-family: "Sora", sans-serif;
+    font-style: normal;
+    font-optical-sizing: auto;
+    font-weight: 600;
+    line-height: 1.5;
+    letter-spacing: 0.3px;
+    color: $dark;
+    position: relative;
+    margin-bottom: $commonHalfUnit;
+}
+
+h1 {
+    font-size: $h1;
+}
+
+h2 {
+    font-size: $h2;
+}
+
+h3 {
+    font-size: $h3;
+}
+
+h4 {
+    font-size: $h4;
+}
+
+h5 {
+    font-size: $h5;
+}
+
+h6 {
+    font-size: $h6;
+}
+p {
+    margin-bottom: $commonUnit;
+}
+ol,
+ul {
+    padding-left: 2rem;
+    // li {
+    //     margin-bottom: $commonHalfUnit;
+    // }
+}
+img {
+    max-width: 100% !important;
+}
+input::-webkit-outer-spin-button,
+input::-webkit-inner-spin-button {
+    -webkit-appearance: none;
+    margin: 0;
+}
+input[type="number"] {
+    appearance: textfield;
+    -moz-appearance: textfield;
+}
+.form-control,
+.form-select {
+    background-color: $white;
+    border-color: $border !important;
+    min-height: 55px;
+}
+.btn {
+    font-size: $medium;
+    font-weight: 600;
+    letter-spacing: 0.6px;
+    text-transform: capitalize;
+    overflow: hidden;
+    padding: 12px 24px;
+    border: 1px solid;
+    transition: all 0.3s ease;
+    border-radius: $commonHalfUnit;
+
+    // ----- SOLID BUTTONS -----
+    &.btn-primary {
+        color: $white !important;
+        background-color: $primary;
+        border-color: rgba($primary, 0.3);
+
+        &:hover {
+            background-color: darken($primary, 10%);
+            border-color: darken($primary, 15%);
+        }
+    }
+
+    &.btn-secondary {
+        color: $white !important;
+        background-color: $secondary;
+        border-color: rgba($secondary, 0.3);
+
+        &:hover {
+            background-color: darken($secondary, 10%);
+            border-color: darken($secondary, 15%);
+        }
+    }
+
+    &.btn-tertiary {
+        color: $white !important;
+        background-color: $tertiary;
+        border-color: rgba($tertiary, 0.3);
+
+        &:hover {
+            background-color: darken($tertiary, 10%);
+            border-color: darken($tertiary, 15%);
+        }
+    }
+
+    &.btn-success {
+        color: $white !important;
+        background-color: $success;
+        border-color: rgba($success, 0.3);
+
+        &:hover {
+            background-color: darken($success, 10%);
+            border-color: darken($success, 15%);
+        }
+    }
+
+    &.btn-info {
+        color: $dark !important;
+        background-color: $info;
+        border-color: rgba($info, 0.3);
+
+        &:hover {
+            background-color: darken($info, 10%);
+            border-color: darken($info, 15%);
+            color: $white !important;
+        }
+    }
+
+    &.btn-warning {
+        color: $dark !important;
+        background-color: $warning;
+        border-color: rgba($warning, 0.3);
+
+        &:hover {
+            background-color: darken($warning, 10%);
+            border-color: darken($warning, 15%);
+        }
+    }
+
+    &.btn-danger {
+        color: $white !important;
+        background-color: $danger;
+        border-color: rgba($danger, 0.3);
+
+        &:hover {
+            background-color: darken($danger, 10%);
+            border-color: darken($danger, 15%);
+        }
+    }
+
+    &.btn-dark {
+        color: $white !important;
+        background-color: $dark;
+        border-color: rgba($dark, 0.3);
+
+        &:hover {
+            background-color: lighten($dark, 10%);
+            border-color: lighten($dark, 15%);
+        }
+    }
+
+    &.btn-light {
+        color: $dark !important;
+        background-color: $light;
+        border-color: rgba($light, 0.3);
+
+        &:hover {
+            background-color: darken($light, 5%);
+            border-color: darken($light, 10%);
+        }
+    }
+
+    // ----- OUTLINE BUTTONS -----
+    &.btn-outline-primary {
+        color: $primary;
+        border-color: $primary;
+
+        &:hover {
+            background-color: $primary;
+            color: $white !important;
+        }
+    }
+
+    &.btn-outline-secondary {
+        color: $secondary;
+        border-color: $secondary;
+
+        &:hover {
+            background-color: $secondary;
+            color: $white !important;
+        }
+    }
+
+    &.btn-outline-tertiary {
+        color: $tertiary;
+        border-color: $tertiary;
+
+        &:hover {
+            background-color: $tertiary;
+            color: $white !important;
+        }
+    }
+
+    &.btn-outline-success {
+        color: $success;
+        border-color: $success;
+
+        &:hover {
+            background-color: $success;
+            color: $white !important;
+        }
+    }
+
+    &.btn-outline-info {
+        color: $info;
+        border-color: $info;
+
+        &:hover {
+            background-color: $info;
+            color: $white !important;
+        }
+    }
+
+    &.btn-outline-warning {
+        color: $warning;
+        border-color: $warning;
+
+        &:hover {
+            background-color: $warning;
+            color: $dark !important;
+        }
+    }
+
+    &.btn-outline-danger {
+        color: $danger;
+        border-color: $danger;
+
+        &:hover {
+            background-color: $danger;
+            color: $white !important;
+        }
+    }
+
+    &.btn-outline-dark {
+        color: $dark;
+        border-color: $dark;
+
+        &:hover {
+            background-color: $dark;
+            color: $white !important;
+        }
+    }
+
+    &.btn-outline-light {
+        color: $dark;
+        border-color: $light;
+
+        &:hover {
+            background-color: $light;
+            color: $dark !important;
+        }
+    }
+
+    // optional link style
+    &.btn-link {
+        color: $primary;
+        border: none;
+        background: none;
+
+        &:hover {
+            text-decoration: underline;
+            color: darken($primary, 10%);
+        }
+    }
+
+    i {
+        font-weight: normal !important;
+    }
+}
+// Video Btn
+.videoBtn {
+    @extend .flex-center;
+    $wh: 70px;
+    width: $wh;
+    height: $wh;
+    border: 2px solid $white;
+    border-radius: 50%;
+    background-color: $primary;
+    background: linear-gradient(143.45deg, $primary 13.89%, $primary 84.75%);
+    box-shadow: 0px 2.34387px 2.34387px rgba(0, 0, 0, 0.25);
+    animation: animateBtn 3s linear infinite;
+
+    svg {
+        width: 32px;
+    }
+    @keyframes animateBtn {
+        0% {
+            box-shadow: 0 0 0 0 rgba($white, 0.3);
+        }
+
+        40% {
+            box-shadow:
+                0 0 0 0.75em rgba($white, 0.1),
+                0 0 0 1.5em rgba($white, 0.3);
+        }
+
+        80% {
+            box-shadow:
+                0 0 0 1.25em rgba($white, 0.05),
+                0 0 0 3em rgba($white, 0.15);
+        }
+
+        100% {
+            box-shadow:
+                0 0 0 2em rgba($white, 0),
+                0 0 0 5em rgba($white, 0);
+        }
+    }
+}
+// Modal
+.modal {
+    .modal-content {
+        border: none;
+        overflow: hidden;
+        border-radius: $commonUnit;
+        .modal-header {
+            background-color: $dark;
+
+            h1 {
+                font-size: $h5;
+                font-weight: 600;
+                color: $white;
+            }
+            .btn-close {
+                background-color: $white !important;
+                opacity: 1;
+            }
+        }
+        .modal-body {
+            padding: 0 !important;
+        }
+    }
+}
+// Search Modal
+.searchModal {
+    .modal-body {
+        padding: 0;
+    }
+    .searchBar {
+        @extend .flex-center-between;
+        gap: $commonUnit;
+        padding: $commonUnit;
+        position: -webkit-sticky;
+        position: sticky;
+        top: 0;
+        z-index: 999;
+        background-color: $white;
+        box-shadow: 0 0 20px rgba($color: $dark, $alpha: 0.1);
+
+        .form-control {
+            background-color: rgba($color: $primary, $alpha: 0.06);
+            border: 1px solid $primary;
+        }
+    }
+    .searchResult {
+        list-style-type: none;
+        margin: 0;
+        padding: 0;
+        ul {
+            padding: 0;
+        }
+        .resultItem {
+            background-color: $white;
+            padding: $commonHalfUnit $commonUnit;
+            @extend .flex-center-between;
+            gap: $commonUnit;
+            cursor: pointer;
+            border-bottom: $commonBorder;
+            margin: 0;
+            &:nth-child(odd) {
+                background-color: $lightGray;
+            }
+            a {
+                @extend .flex-center-start;
+                gap: $commonHalfUnit;
+
+                .productIcon img {
+                    $wh: 50px;
+                    width: $wh !important;
+                    height: $wh !important;
+                    padding: 4px;
+                    border: $commonBorder;
+                    border-radius: 4px;
+                    @extend .flex-center;
+                    img {
+                        object-fit: cover;
+                        display: block;
+                        margin: auto;
+                    }
+                }
+                span {
+                    font-size: $large;
+                    font-weight: 600;
+                    -webkit-line-clamp: 1;
+                    display: -webkit-box;
+                    -webkit-box-orient: vertical;
+                    overflow: hidden;
+                    text-overflow: ellipsis;
+                    color: $dark;
+                    margin: 0;
+                }
+            }
+            .deleteItem {
+                font-size: $large;
+                color: $danger;
+                cursor: pointer;
+            }
+            &:hover {
+                background-color: $primary;
+
+                span,
+                .deleteItem {
+                    color: $white !important;
+                }
+            }
+        }
+    }
+    .nrs {
+        @extend .flex-center;
+        flex-direction: column;
+        padding: $commonUnit;
+        i {
+            font-size: $h3;
+            text-align: center;
+            line-height: normal;
+        }
+        h6 {
+            font-size: $h6;
+            color: $primary;
+            text-align: center;
+            display: block;
+        }
+    }
+}
+// Enquiry Modal
+.enquiryModal {
+    .modal-header {
+        background-color: $dark !important;
+        padding: $commonUnit;
+        h5 {
+            font-size: $h5;
+            color: $white !important;
+        }
+    }
+    .modal-body {
+        background-color: $light;
+        display: flex;
+        flex-direction: column;
+        padding: 0;
+        overflow: hidden;
+        height: 100%; // ensure modal-body fills the modal
+
+        form {
+            display: flex;
+            flex-direction: column;
+            flex: 1 1 auto;
+            overflow: hidden;
+            width: 100%;
+
+            .formElements {
+                flex: 1 1 auto;
+                overflow-y: auto;
+                padding: $commonUnit * 2 $commonUnit * 2 0;
+                width: 100%;
+                max-height: none;
+
+                .formGroup {
+                    margin-bottom: $commonHalfUnit !important;
+                }
+
+                .flag-icon {
+                    width: 20px;
+                    height: 15px;
+                    margin-right: 8px;
+                }
+
+                .flag-select {
+                    display: inline-flex;
+                    align-items: center;
+                    gap: 8px;
+                }
+
+                .input-group-text img {
+                    width: 24px;
+                    height: 18px;
+                }
+
+                label {
+                    font-size: $large;
+                    font-weight: 600;
+                    display: block;
+                    margin-bottom: 0.5rem;
+                }
+            }
+
+            .btnGroup {
+                flex-shrink: 0;
+                @extend .flex-start;
+                width: 100%;
+                gap: $commonHalfUnit;
+                padding: $commonUnit $commonUnit * 2 + 2;
+            }
+        }
+    }
+}
