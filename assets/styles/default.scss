@@ -4,10 +4,11 @@
 @import "flex.scss";
 @import "animations.scss";
 
-$commonUnit: 20px;
-$commonHalfUnit: 10px;
-$commonBorder: 1px solid $border;
-$cardRadius: 24px;
+$commonUnit: 1.25rem;
+$commonHalfUnit: 0.625rem;
+$commonBorder: 0.0625rem solid $border;
+$cardRadius: 1.5rem;
+$cardShadow: rgba($dark, 0.1) 0rem 0.4375rem 1.8125rem 0rem;
 
 html {
     scroll-behavior: smooth;
@@ -16,13 +17,12 @@ html {
 body {
     font-family: "Manrope", sans-serif;
     font-size: $large;
-    font-weight: 400;
+    font-weight: 500;
     font-style: normal;
     line-height: 2;
-    letter-spacing: 0.1px;
+    letter-spacing: 0.00975rem;
     color: $gray;
-    background-color: $light;
-    // background: url(../media/patterns/gplaypattern.png) repeat fixed;
+    background-color: $white;
     position: relative;
     overscroll-behavior-y: none;
     overflow-y: auto !important;
@@ -57,12 +57,12 @@ h3,
 h4,
 h5,
 h6 {
-    font-family: "Sora", sans-serif;
+    font-family: "DM Sans", sans-serif;
     font-style: normal;
     font-optical-sizing: auto;
-    font-weight: 600;
+    font-weight: 700;
     line-height: 1.5;
-    letter-spacing: 0.3px;
+    letter-spacing: 0.01875rem;
     color: $dark;
     position: relative;
     margin-bottom: $commonHalfUnit;
@@ -98,7 +98,7 @@ ol,
 ul {
     padding-left: 2rem;
     // li {
-    //     margin-bottom: $commonHalfUnit;
+    //      margin-bottom: $commonHalfUnit;
     // }
 }
 img {
@@ -117,18 +117,63 @@ input[type="number"] {
 .form-select {
     background-color: $white;
     border-color: $border !important;
-    min-height: 55px;
+    min-height: 3.4375rem;
 }
 .btn {
     font-size: $medium;
     font-weight: 600;
-    letter-spacing: 0.6px;
-    text-transform: capitalize;
-    overflow: hidden;
-    padding: 12px 24px;
-    border: 1px solid;
+    letter-spacing: 0.0375rem;
+    text-transform: uppercase;
+    padding: 0.75rem 1.5rem;
     transition: all 0.3s ease;
-    border-radius: $commonHalfUnit;
+    padding: 1rem 2rem;
+    border-radius: $cardRadius / 5;
+    transition: all 0.6s ease-in-out;
+
+    &.modernBtn {
+        position: relative;
+        margin-left: 0.3125rem;
+        margin-bottom: 0.3125rem;
+        border-width: 0;
+        border-style: solid;
+        border-color: transparent;
+        &:before,
+        &:after {
+            position: absolute;
+            content: "";
+            transition: all 0.25s;
+            height: 1.5rem;
+            width: 1.5rem;
+            border: 0 solid $primary;
+        }
+
+        &:before {
+            border-left-width: 0.1875rem;
+            border-top-width: 0.1875rem;
+            left: -0.3125rem;
+            top: -0.3125rem;
+        }
+
+        &:after {
+            border-bottom-width: 0.1875rem;
+            border-right-width: 0.1875rem;
+            bottom: -0.3125rem;
+            right: -0.3125rem;
+        }
+
+        &:hover:before,
+        &:hover:after {
+            height: 100%;
+            width: 100%;
+        }
+
+        &:hover {
+            &:before,
+            &:after {
+                border-color: $dark;
+            }
+        }
+    }
 
     // ----- SOLID BUTTONS -----
     &.btn-primary {
@@ -327,6 +372,7 @@ input[type="number"] {
         color: $primary;
         border: none;
         background: none;
+        padding: 0 !important;
 
         &:hover {
             text-decoration: underline;
@@ -338,21 +384,111 @@ input[type="number"] {
         font-weight: normal !important;
     }
 }
+.btnGroup {
+    @extend .flex-center-start;
+    gap: $commonUnit;
+}
+// Section
+section {
+    padding: 6.25rem 0;
+    position: relative;
+    &:nth-child(even) {
+        background-color: $light;
+    }
+    &.noPadding {
+        padding: 0 !important;
+    }
+}
+.pgHeader {
+    @extend .flex-end-between;
+    flex-wrap: wrap;
+    gap: $commonUnit;
+    margin-bottom: $commonUnit * 3;
+    position: relative;
+    z-index: 2;
+
+    .pgTitle {
+        @extend .flex-start;
+        flex-direction: column;
+        flex-grow: 1;
+        max-width: 50rem;
+
+        .pageSection {
+            font-size: $large;
+            font-weight: 600;
+            text-transform: capitalize;
+            line-height: normal;
+            color: $white;
+            @extend .flex-center-start;
+            gap: $commonUnit / 2;
+            background-color: $tertiary;
+            padding: $commonUnit / 2 $commonUnit;
+            margin-bottom: $commonHalfUnit;
+            border-radius: $cardRadius / 5;
+        }
+        h2 {
+            font-size: $h1;
+            margin: 0;
+
+            span {
+                color: $tertiary;
+            }
+        }
+    }
+    &.centered {
+        @extend .flex-center;
+        margin-left: auto;
+        margin-right: auto;
+        .pgTitle,
+        .pageSection {
+            @extend .flex-center;
+        }
+        h2,
+        p {
+            text-align: center;
+        }
+    }
+    &.verticallyCentered {
+        @extend .flex-start-center;
+        flex-direction: column;
+        height: 100%;
+        margin-bottom: 0 !important;
+    }
+    &.full .pgTitle {
+        max-width: 100%;
+    }
+    &.darkSection {
+        .pgTitle {
+            h2 {
+                color: $white;
+            }
+            p {
+                color: $white;
+                opacity: 0.6;
+            }
+        }
+    }
+    p {
+        font-size: $large;
+        margin: 0;
+    }
+}
 // Video Btn
 .videoBtn {
     @extend .flex-center;
-    $wh: 70px;
+    $wh: 4.375rem;
     width: $wh;
     height: $wh;
-    border: 2px solid $white;
+    border: 0.125rem solid $white;
     border-radius: 50%;
     background-color: $primary;
     background: linear-gradient(143.45deg, $primary 13.89%, $primary 84.75%);
-    box-shadow: 0px 2.34387px 2.34387px rgba(0, 0, 0, 0.25);
+    box-shadow: 0rem 0.14649rem 0.14649rem rgba(0, 0, 0, 0.25);
     animation: animateBtn 3s linear infinite;
 
-    svg {
-        width: 32px;
+    i {
+        font-size: $h3;
+        color: $white;
     }
     @keyframes animateBtn {
         0% {
@@ -383,7 +519,6 @@ input[type="number"] {
     .modal-content {
         border: none;
         overflow: hidden;
-        border-radius: $commonUnit;
         .modal-header {
             background-color: $dark;
 
@@ -416,11 +551,11 @@ input[type="number"] {
         top: 0;
         z-index: 999;
         background-color: $white;
-        box-shadow: 0 0 20px rgba($color: $dark, $alpha: 0.1);
+        box-shadow: 0 0 1.25rem rgba($color: $dark, $alpha: 0.1);
 
         .form-control {
             background-color: rgba($color: $primary, $alpha: 0.06);
-            border: 1px solid $primary;
+            border: 0.0625rem solid $primary;
         }
     }
     .searchResult {
@@ -439,36 +574,25 @@ input[type="number"] {
             border-bottom: $commonBorder;
             margin: 0;
             &:nth-child(odd) {
-                background-color: $lightGray;
+                background-color: $light;
             }
             a {
                 @extend .flex-center-start;
                 gap: $commonHalfUnit;
 
                 .productIcon img {
-                    $wh: 50px;
+                    $wh: 3.125rem;
                     width: $wh !important;
                     height: $wh !important;
-                    padding: 4px;
+                    padding: 0.25rem;
                     border: $commonBorder;
-                    border-radius: 4px;
+                    border-radius: 0.25rem;
                     @extend .flex-center;
                     img {
                         object-fit: cover;
                         display: block;
                         margin: auto;
                     }
-                }
-                span {
-                    font-size: $large;
-                    font-weight: 600;
-                    -webkit-line-clamp: 1;
-                    display: -webkit-box;
-                    -webkit-box-orient: vertical;
-                    overflow: hidden;
-                    text-overflow: ellipsis;
-                    color: $dark;
-                    margin: 0;
                 }
             }
             .deleteItem {
@@ -540,20 +664,20 @@ input[type="number"] {
                 }
 
                 .flag-icon {
-                    width: 20px;
-                    height: 15px;
-                    margin-right: 8px;
+                    width: 1.25rem;
+                    height: 0.9375rem;
+                    margin-right: 0.5rem;
                 }
 
                 .flag-select {
                     display: inline-flex;
                     align-items: center;
-                    gap: 8px;
+                    gap: 0.5rem;
                 }
 
                 .input-group-text img {
-                    width: 24px;
-                    height: 18px;
+                    width: 1.5rem;
+                    height: 1.125rem;
                 }
 
                 label {

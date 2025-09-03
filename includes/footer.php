@@ -2,15 +2,12 @@
     <div class="footerContent">
         <div class="container">
             <div class="footerLogo">
-                <img src="assets/media/logo.png" alt="ChillMed Industries Logo">
+                <img src="assets/media/barnes-logo.png" alt="Barnes Logo">
             </div>
             <div class="row">
                 <!-- Why Us -->
                 <div class="col-md-12 col-lg-6 col-xl-4 col-xxl-4 mb-5">
                     <div class="footerCard">
-                        <h6>Why Us???</h6>
-                        <p>ChillMed, with 25+ years of expertise, leads in healthcare and medical cold chain solutions,
-                            pioneering high-performance refrigeration.</p>
                         <div class="social">
                             <h6>Follow Us</h6>
                             <div class="footerSocial">

@@ -1,4 +1,6 @@
-<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.7/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"
+    integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI"
+    crossorigin="anonymous"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery/3.7.1/jquery.min.js"
     integrity="sha512-v2CJ7UaYy4JwqLDIrZUI/4hqeoQieOmAZNXBeQyjo21dadnwR+8ZaIJVT8EE2iyI61OV8e6M8PP2/4hpQINQ/g=="
     crossorigin="anonymous" referrerpolicy="no-referrer"></script>
@@ -14,440 +16,258 @@
 <script src="https://cdn.jsdelivr.net/npm/bootstrap-select@1.14.0-beta3/dist/js/bootstrap-select.min.js"></script>
 <!-- Loader -->
 <script>
-    document.addEventListener("DOMContentLoaded", function () {
-        var progressBar = document.querySelector(".progress-bar");
-        var progress = 0;
-        var interval = setInterval(function () {
-            if (progress >= 100) {
-                clearInterval(interval);
-                setTimeout(function () {
-                    document.querySelector(".progressLoader").style.display = "none";
-                }, 500); 
-            } else {
-                progress++;
-                progressBar.style.width = progress + "%";
-                progressBar.parentElement.setAttribute("aria-valuenow", progress);
-            }
-        }, 20);
-    });
-</script>
-
-<!-- Popup Gallery -->
-<script>
-    $(document).ready(function () {
-        $('.popupGallery').magnificPopup({
-            delegate: 'a',
-            type: 'image',
-            gallery: {
-                enabled: true,
-                navigateByImgClick: true,
-                preload: [0, 1] // Preload 1 image before and after the current one
-            },
-            keyboard: {
-                enabled: true,
-                left: true,
-                right: true,
-                escKey: true,
-                up: false,
-                down: false
-            },
-            navigation: {
-                arrowEl: true
-            },
-            mainClass: 'mfp-fade', // Add a smooth fade transition between slides
-            removalDelay: 300, // Delay removal to allow the fade-out effect
-        });
-    });
-</script>
-
-<!-- Statistics -->
-<script>
-    const counters = document.querySelectorAll('.statisticsValue');
-    let hasAnimated = false;
-
-    function formatNumber(value) {
-        if (value >= 1000) {
-            let formatted = (value / 1000).toFixed(2);
-            // Clean trailing zeros: 1.00k → 1k, 1.50k → 1.5k
-            formatted = formatted.replace(/\.00$/, '').replace(/(\.\d)0$/, '$1');
-            return `${formatted}k`;
-        }
-        return value.toString();
-    }
-
-    function animateCounter(el) {
-        const target = +el.getAttribute('data-count');
-        const speed = +el.getAttribute('data-speed') || 3000;
-        const startTime = performance.now();
-
-        function update(currentTime) {
-            const elapsed = currentTime - startTime;
-            const progress = Math.min(elapsed / speed, 1);
-            const current = Math.floor(progress * target);
-            el.textContent = formatNumber(current);
-
-            if (progress < 1) {
-                requestAnimationFrame(update);
-            } else {
-                el.textContent = formatNumber(target);
-            }
-        }
-
-        requestAnimationFrame(update);
-    }
-
-    const observer = new IntersectionObserver(entries => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting && !hasAnimated) {
-                counters.forEach(animateCounter);
-                hasAnimated = true;
-            }
-        });
-    }, { threshold: 0.5 });
-
-    const statsSection = document.querySelector('.statisticsSection');
-    if (statsSection) {
-        observer.observe(statsSection);
-    }
-
-</script>
-<!-- Video -->
-<script>
-    var swiper = new Swiper(".videoSwiper", {
-        navigation: {
-            nextEl: ".swiper-button-next",
-            prevEl: ".swiper-button-prev",
-        },
-    });
-</script>
-<script>
-    var swiper = new Swiper(".testimonial", {
-        slidesPerView: 1,
-        loop: true,
-        autoplay: {
-            delay: 2500,
-            disableOnInteraction: false,
-        },
-        spaceBetween: 20,
-        breakpoints: {
-            640: {
-                slidesPerView: 1,
-                spaceBetween: 20,
-            },
-            768: {
-                slidesPerView: 2,
-                spaceBetween: 20,
-            },
-            1024: {
-                slidesPerView: 2,
-                spaceBetween: 20,
-            },
-        },
-    });
-</script>
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-        var thumbsContainer = document.querySelector('.thumbs .swiper-wrapper');
-        var thumbsSlides = thumbsContainer ? thumbsContainer.children.length : 0;
-
-        if (thumbsSlides <= 1) {
-            // Hide thumbs if only 1 image
-            var thumbsElement = document.querySelector('.thumbs');
-            if (thumbsElement) {
-                thumbsElement.style.display = 'none';
-            }
-        } else {
-            var swiper = new Swiper(".thumbs", {
-                loop: true,
-                slidesPerView: 3,
-                spaceBetween: 10,
-                breakpoints: {
-                    640: {
-                        slidesPerView: 3,
-                        spaceBetween: 10,
-                    },
-                    768: {
-                        slidesPerView: 4,
-                        spaceBetween: 10,
-                    },
-                    1024: {
-                        slidesPerView: 6,
-                        spaceBetween: 10,
-                    },
-                },
-                freeMode: true,
-                watchSlidesProgress: true,
-            });
-            var swiper2 = new Swiper(".productPreview", {
-                loop: true,
-                spaceBetween: 10,
-                navigation: {
-                    nextEl: ".swiper-button-next",
-                    prevEl: ".swiper-button-prev",
-                },
-                thumbs: {
-                    swiper: swiper,
-                },
-            });
-        }
-    });
-</script>
-
-<script>
-    var swiper = new Swiper(".customerSwiper", {
-        slidesPerView: 1,
-        loop: true,
-        navigation: {
-            nextEl: ".swiper-button-next",
-            prevEl: ".swiper-button-prev",
-        },
-        autoplay: {
-            delay: 2500,
-            disableOnInteraction: false,
-        },
-        spaceBetween: 20,
-        breakpoints: {
-            640: {
-                slidesPerView: 2,
-                spaceBetween: 20,
-            },
-            768: {
-                slidesPerView: 2.1,
-                spaceBetween: 20,
-            },
-            1024: {
-                slidesPerView: 3.5,
-                spaceBetween: 0,
-            },
-            1440: {
-                slidesPerView: 3.5,
-                spaceBetween: 0,
-            },
-        },
-    });
-</script>
-
-<script>
-    var swiper = new Swiper(".customer", {
-        direction: "horizontal",
-        slidesPerView: 1,
-        spaceBetween: 0,
-        breakpoints: {
-            640: {
-                slidesPerView: 1,
-                spaceBetween: 0,
-            },
-            768: {
-                slidesPerView: 2,
-                spaceBetween: 0,
-            },
-            1024: {
-                slidesPerView: 4,
-                spaceBetween: 0,
-            },
-        },
-        mousewheel: {
-            forceToAxis: true,
-            sensitivity: 1,
-            releaseOnEdges: false,
-        },
-        pagination: {
-            el: ".swiper-pagination",
-            clickable: true,
-        },
-    });
-
-    // Scroll handling only for last slide
-    document.querySelector('.customer').addEventListener('wheel', function (e) {
-        const isAtEnd = swiper.isEnd;    // True when last slide is fully visible
-        const isScrollingDown = e.deltaY > 0;
-
-        // Only intervene when at the end and scrolling down
-        if (isAtEnd && isScrollingDown) {
-            e.preventDefault(); // Prevent Swiper from handling this scroll
-            swiper.mousewheel.disable(); // Temporarily disable Swiper's mousewheel
-
-            // Re-enable after page has a chance to scroll
-            setTimeout(() => {
-                swiper.mousewheel.enable();
-            }, 100);
-        }
-        // Do nothing otherwise - let Swiper handle its default behavior
-    }, { passive: false }); // Changed to false since we're using preventDefault
-</script>
-<script>
-    var swiper = new Swiper(".relatedProduct", {
-        slidesPerView: 1,
-        spaceBetween: 20,
-        breakpoints: {
-            640: {
-                slidesPerView: 2,
-                spaceBetween: 20,
-            },
-            768: {
-                slidesPerView: 3,
-                spaceBetween: 20,
-            },
-            1024: {
-                slidesPerView: 4,
-                spaceBetween: 20,
-            },
-        },
-    });
-</script>
-<script>
-    document.getElementById('mainButton').addEventListener('click', function () {
-        const actionButtons = document.querySelector('.actionButtons');
-        const mainButton = document.getElementById('mainButton');
-
-        actionButtons.classList.toggle('show');
-        mainButton.classList.toggle('rotate');
-    });
-
-    // Close when clicking outside
-    document.addEventListener('click', function (event) {
-        const actionButtons = document.querySelector('.actionButtons');
-        const mainButton = document.getElementById('mainButton');
-
-        // Check if the click is outside both the mainButton and actionButtons
-        if (!mainButton.contains(event.target) && !actionButtons.contains(event.target)) {
-            // If actionButtons is visible, hide it and reset the button
-            if (actionButtons.classList.contains('show')) {
-                actionButtons.classList.remove('show');
-                mainButton.classList.remove('rotate');
-            }
-        }
-    });
-</script>
-
-<script>
-    function resizeGridItem(item) {
-        grid = document.getElementsByClassName("gridGallery")[0];
-        rowHeight = parseInt(window.getComputedStyle(grid).getPropertyValue('grid-auto-rows'));
-        rowGap = parseInt(window.getComputedStyle(grid).getPropertyValue('grid-row-gap'));
-        rowSpan = Math.ceil((item.querySelector('figure').getBoundingClientRect().height + rowGap) / (rowHeight +
-            rowGap));
-        item.style.gridRowEnd = "span " + rowSpan;
-    }
-
-    function resizeAllGridItems() {
-        allItems = document.getElementsByClassName("item");
-        for (x = 0; x < allItems.length; x++) {
-            resizeGridItem(allItems[x]);
-        }
-    }
-
-    function resizeInstance(instance) {
-        item = instance.elements[0];
-        resizeGridItem(item);
-    }
-
-    window.onload = resizeAllGridItems();
-    window.addEventListener("resize", resizeAllGridItems);
-
-    allItems = document.getElementsByClassName("item");
-    for (x = 0; x < allItems.length; x++) {
-        imagesLoaded(allItems[x], resizeInstance);
-    }
-</script>
-
-<script>
     (function () {
-        var elements = document.querySelectorAll('img[data-src]');
-        var index = 0;
-        var lazyLoad = function () {
-            if (index >= elements.length) return;
-            var item = elements[index];
-            if ((this.scrollY + this.innerHeight) > item.offsetTop) {
-                var src = item.getAttribute("data-src");
-                item.src = src;
-                item.addEventListener('load', function () {
-                    item.removeAttribute('data-src');
+        'use strict';
+
+        document.addEventListener('DOMContentLoaded', function () {
+
+            /* Progress loader using imagesLoaded when available, fallback incremental progress */
+            (function () {
+                const progressBar = document.querySelector('.progress-bar');
+                const loader = document.querySelector('.progressLoader');
+
+                if (!progressBar || !loader) return;
+
+                const setProgress = (p) => {
+                    const pct = Math.min(100, Math.max(0, Math.round(p)));
+                    progressBar.style.width = pct + '%';
+                    if (progressBar.parentElement) {
+                        progressBar.parentElement.setAttribute('aria-valuenow', pct);
+                    }
+                };
+
+                const hideLoader = () => {
+                    loader.style.transition = 'opacity 300ms ease';
+                    loader.style.opacity = '0';
+                    setTimeout(() => { loader.style.display = 'none'; }, 350);
+                };
+
+                // If imagesLoaded is available, use it to compute real progress
+                if (typeof imagesLoaded === 'function') {
+                    const imgLoad = imagesLoaded(document, { background: true });
+                    // initialize fallback progress up to 90%
+                    let fallback = 0;
+                    const fallbackInterval = setInterval(() => {
+                        if (fallback < 90) setProgress(++fallback);
+                        else clearInterval(fallbackInterval);
+                    }, 20);
+
+                    imgLoad.on('progress', function (instance) {
+                        const loadedCount = instance.images.filter(i => i.isLoaded).length;
+                        const percent = Math.round((loadedCount / instance.images.length) * 100);
+                        setProgress(percent);
+                    });
+
+                    imgLoad.on('done', function () {
+                        setProgress(100);
+                        clearInterval(fallbackInterval);
+                        setTimeout(hideLoader, 100);
+                    });
+
+                } else {
+                    // no imagesLoaded: simple animated progress to completion on window load or timeout
+                    let p = 0;
+                    const interval = setInterval(() => {
+                        p += 1;
+                        setProgress(p);
+                        if (p >= 100) {
+                            clearInterval(interval);
+                            hideLoader();
+                        }
+                    }, 20);
+
+                    window.addEventListener('load', () => {
+                        setProgress(100);
+                        clearInterval(interval);
+                        setTimeout(hideLoader, 100);
+                    });
+                }
+            })();
+
+            /* Swiper initialization (responsive) */
+            (function () {
+                if (typeof Swiper === 'undefined') return;
+                if (!document.querySelector('.mySwiper')) return;
+
+                new Swiper('.mySwiper', {
+                    slidesPerView: 4,
+                    spaceBetween: 0,
+                    pagination: { el: '.swiper-pagination', clickable: true },
+                    breakpoints: {
+                        0: { slidesPerView: 1 },
+                        576: { slidesPerView: 2 },
+                        768: { slidesPerView: 3 },
+                        992: { slidesPerView: 4 }
+                    }
                 });
-                index++;
-                lazyLoad();
-            }
-        };
-        var init = function () {
-            window.addEventListener('scroll', lazyLoad);
-            lazyLoad();
-        };
-        return init();
+            })();
+            (function () {
+                if (typeof Swiper === 'undefined') return;
+                if (!document.querySelector('.studentSwiper')) return;
+
+                new Swiper('.studentSwiper', {
+                    slidesPerView: "auto",
+                    spaceBetween: 24,
+                    pagination: { el: '.swiper-pagination', clickable: true },
+                    breakpoints: {
+                        0: { slidesPerView: 1.5 },
+                        576: { slidesPerView: 2.5 },
+                        768: { slidesPerView: 3.5 },
+                        992: { slidesPerView: 4.5 }
+                    }
+                });
+            })();
+            (function () {
+                if (typeof Swiper === 'undefined') return;
+                if (!document.querySelector('.collaborationSwiper')) return;
+
+                new Swiper('.collaborationSwiper', {
+                    slidesPerView: 6,
+                    spaceBetween: 30,
+                    autoplay: { delay: 3000, disableOnInteraction: false },
+                    pagination: {
+                        el: ".swiper-pagination",
+                        clickable: true,
+                    },
+                    breakpoints: {
+                        0: { slidesPerView: 2 },
+                        576: { slidesPerView: 3 },
+                        768: { slidesPerView: 5 },
+                        992: { slidesPerView: 7 }
+                    }
+                });
+            })();
+            /* Accordion: single active card */
+            (function () {
+                const cards = document.querySelectorAll('.accordionCard');
+                if (!cards.length) return;
+                cards.forEach(card => {
+                    card.addEventListener('click', () => {
+                        cards.forEach(c => c.classList.remove('active'));
+                        card.classList.add('active');
+                    });
+                });
+            })();
+
+            /* Popup Gallery (keeps Magnific Popup jQuery plugin usage) */
+            (function () {
+                if (window.jQuery && $.fn && $.fn.magnificPopup) {
+                    $(function () {
+                        $('.popupGallery').magnificPopup({
+                            delegate: 'a',
+                            type: 'image',
+                            gallery: {
+                                enabled: true,
+                                navigateByImgClick: true,
+                                preload: [0, 1]
+                            },
+                            keyboard: {
+                                enabled: true,
+                                left: true,
+                                right: true,
+                                escKey: true
+                            },
+                            mainClass: 'mfp-fade',
+                            removalDelay: 300
+                        });
+                    });
+                }
+            })();
+
+            /* Grid gallery auto-row sizing with debounce and imagesLoaded support */
+            (function () {
+                const grid = document.querySelector('.gridGallery');
+                if (!grid) return;
+
+                const resizeGridItem = (item) => {
+                    if (!item) return;
+                    const rowHeight = parseInt(getComputedStyle(grid).getPropertyValue('grid-auto-rows')) || 10;
+                    const rowGap = parseInt(getComputedStyle(grid).getPropertyValue('grid-row-gap')) || 0;
+                    const figure = item.querySelector('figure') || item;
+                    const height = figure.getBoundingClientRect().height;
+                    const rowSpan = Math.ceil((height + rowGap) / (rowHeight + rowGap));
+                    item.style.gridRowEnd = 'span ' + rowSpan;
+                };
+
+                const resizeAllGridItems = () => {
+                    const items = Array.from(grid.getElementsByClassName('item'));
+                    items.forEach(resizeGridItem);
+                };
+
+                const debounce = (fn, wait = 100) => {
+                    let t;
+                    return (...args) => { clearTimeout(t); t = setTimeout(() => fn(...args), wait); };
+                };
+
+                if (typeof imagesLoaded === 'function') {
+                    imagesLoaded(grid, { background: true }, function () {
+                        resizeAllGridItems();
+                    });
+                } else {
+                    window.addEventListener('load', resizeAllGridItems);
+                }
+
+                window.addEventListener('resize', debounce(resizeAllGridItems, 150));
+
+                // ensure each item recalculates when its images load
+                Array.from(grid.getElementsByClassName('item')).forEach(item => {
+                    if (typeof imagesLoaded === 'function') {
+                        imagesLoaded(item, () => resizeGridItem(item));
+                    }
+                });
+            })();
+
+            /* Lazy load images via IntersectionObserver with fallback */
+            (function () {
+                const lazyImages = Array.from(document.querySelectorAll('img[data-src]'));
+                if (!lazyImages.length) return;
+
+                const loadImage = (img) => {
+                    const src = img.getAttribute('data-src');
+                    if (!src) return;
+                    img.src = src;
+                    img.removeAttribute('data-src');
+                };
+
+                if ('IntersectionObserver' in window) {
+                    const io = new IntersectionObserver((entries, observer) => {
+                        entries.forEach(entry => {
+                            if (entry.isIntersecting) {
+                                loadImage(entry.target);
+                                observer.unobserve(entry.target);
+                            }
+                        });
+                    }, { rootMargin: '200px 0px' });
+
+                    lazyImages.forEach(img => io.observe(img));
+                } else {
+                    // fallback: throttled scroll check
+                    const throttle = (fn, wait = 200) => {
+                        let last = 0;
+                        return function (...args) {
+                            const now = Date.now();
+                            if (now - last >= wait) {
+                                last = now;
+                                fn.apply(this, args);
+                            }
+                        };
+                    };
+
+                    const onScroll = throttle(() => {
+                        lazyImages.forEach(img => {
+                            if (img.getAttribute('data-src') && (window.scrollY + window.innerHeight + 200) > img.offsetTop) {
+                                loadImage(img);
+                            }
+                        });
+                    }, 200);
+
+                    window.addEventListener('scroll', onScroll);
+                    window.addEventListener('resize', onScroll);
+                    onScroll();
+                }
+            })();
+
+        }); // DOMContentLoaded
+
     })();
-</script>
-
-
-<!-- Got o Top -->
-<script>
-    document.addEventListener("DOMContentLoaded", function () {
-        // Get the button
-        var mybutton = document.getElementById("goToTopBtn");
-
-        // When the user scrolls down 20px from the top of the document, show the button
-        window.onscroll = function () {
-            if (document.body.scrollTop > 20 || document.documentElement.scrollTop > 20) {
-                mybutton.style.display = "block";
-            } else {
-                mybutton.style.display = "none";
-            }
-        };
-
-        // When the user clicks on the button, scroll to the top of the document
-        window.goToTop = function () {
-            document.body.scrollTop = 0; // For Safari
-            document.documentElement.scrollTop = 0; // For Chrome, Firefox, IE, and Opera
-        };
-    });
-
-</script>
-
-<!-- Table Effects -->
-<script>
-    document.addEventListener("DOMContentLoaded", function () {
-        document.querySelectorAll("table").forEach(function (table) {
-            table.classList.add("table", "table-striped", "table-hover"); // add whatever you want
-        });
-    });
-</script>
-
-<!-- Pause YT Video On Modal Close -->
-<script>
-    document.getElementById('statisticsVideo').addEventListener('hidden.bs.modal', function () {
-        const iframe = document.getElementById('statisticsVdo');
-        iframe.src = ''; // Stop the video
-        iframe.src = iframe.dataset.src; // Reset src from data-src
-    });
-</script>
-
-<!-- Print Current Year -->
-<script>
-    var currentYear = new Date().getFullYear();
-    document.getElementById("year").textContent = currentYear;
-</script>
-
-<!-- Show Highlight Popup -->
-<script>
-    document.addEventListener('DOMContentLoaded', function () {
-        if (!localStorage.getItem('highlightPopupShown')) {
-            setTimeout(function () {
-                var modal = new bootstrap.Modal(document.getElementById('highlightPopupModal'));
-                modal.show();
-                // localStorage.setItem('highlightPopupShown', 'true');
-            }, 10000);
-        }
-    });
-</script>
-<script>
-    function generatePioneerHeadings(containerSelector, count) {
-        const container = document.querySelector(containerSelector);
-        if (container) {
-            let html = '';
-            for (let i = 0; i < count; i++) {
-                html += '<h2>Pioneer</h2>';
-            }
-            container.innerHTML = html;
-        }
-    }
-    generatePioneerHeadings('.linearText1', 10);
-    generatePioneerHeadings('.linearText2', 10);
 </script>
