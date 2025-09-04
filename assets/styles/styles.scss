@@ -28,7 +28,7 @@
         inset: 0;
         display: flex;
         justify-content: center;
-        gap: 1.25rem;
+        gap: 20px;
         overflow: hidden;
         height: 100%;
         width: 100%;
@@ -42,13 +42,13 @@
             .galleryContainer {
                 display: flex;
                 flex-direction: column;
-                gap: 1.25rem;
+                gap: 20px;
                 animation: scrollDown 10s linear infinite;
                 will-change: transform;
 
                 img {
                     width: auto;
-                    height: 37.5rem;
+                    height: 600px;
                     object-fit: cover;
                 }
             }
@@ -65,13 +65,13 @@
         .imgContainer {
             background: linear-gradient(146.93deg, rgba($white, 0.05) 0%, rgba($white, 0.05) 100%);
             @extend .flex-center;
-            max-width: 17.8125rem;
-            min-height: 21.875rem;
-            max-height: 21.875rem;
+            max-width: 285px;
+            min-height: 350px;
+            max-height: 350px;
             padding: $commonUnit;
             margin-bottom: $commonUnit;
-            backdrop-filter: blur(0.75rem);
-            border: 0.0625rem solid rgba($color: $white, $alpha: 0.2);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba($color: $white, $alpha: 0.2);
             border-radius: $commonUnit;
 
             img {
@@ -80,9 +80,9 @@
         }
 
         .progress {
-            height: 0.375rem;
+            height: 6px;
             background: $white;
-            border-radius: 0.375rem;
+            border-radius: 6px;
             overflow: hidden;
 
             .progress-bar {
@@ -125,7 +125,7 @@
                 color: $white;
                 transition: color 0.3s;
                 @extend .flex-center-start;
-                gap: 4.8px;
+                gap: 0.3rem;
 
                 &:hover {
                     color: $primary;
@@ -154,7 +154,7 @@ header {
         flex-wrap: wrap;
 
         .logo {
-            max-width: 18.75rem;
+            max-width: 300px;
 
             img {
                 max-width: 100%;
@@ -189,7 +189,7 @@ header {
                 }
             }
             .menuBtn {
-                $wh: 42px;
+                $wh: 2.625rem;
                 width: $wh;
                 height: $wh;
                 background-color: $dark;
@@ -208,7 +208,7 @@ header {
         border-bottom: $commonBorder;
 
         .navbar-brand img {
-            max-width: 6.25rem !important;
+            max-width: 100px !important;
         }
         .nav-item .nav-link {
             font-size: $large;
@@ -228,16 +228,16 @@ header {
     background-color: $dark;
     @extend .flex-center-start;
     flex-wrap: wrap;
-    gap: 3.125rem;
+    gap: 50px;
     position: relative;
-    padding: 6.25rem;
+    padding: 100px;
     height: 100vh;
     overflow: hidden;
 
     .close-btn {
         position: absolute;
-        top: 3.125rem;
-        right: 3.125rem;
+        top: 50px;
+        right: 50px;
         z-index: 2;
         content: "";
         cursor: pointer;
@@ -255,13 +255,13 @@ header {
 
     .mainMenu {
         flex-grow: 1;
-        border-right: 0.0625rem solid $border;
+        border-right: 1px solid $border;
 
         ul {
             list-style-type: none;
             @extend .flex-start;
             flex-direction: column;
-            gap: 1.25rem;
+            gap: 20px;
             counter-reset: menuCounter;
 
             li {
@@ -285,7 +285,7 @@ header {
                     }
 
                     &:hover {
-                        letter-spacing: 0.0375rem;
+                        letter-spacing: 0.6px;
                         color: $primary;
                     }
                 }
@@ -294,13 +294,13 @@ header {
     }
 
     .menuContact {
-        padding: 3.125rem;
+        padding: 50px;
 
         .contactDetail {
             @extend .flex-start;
             flex-direction: column;
-            margin-bottom: 1.25rem;
-            max-width: 28.125rem;
+            margin-bottom: 20px;
+            max-width: 450px;
 
             &:last-child {
                 margin-bottom: 0;
@@ -309,17 +309,17 @@ header {
             span {
                 font-size: $large;
                 font-weight: 500;
-                letter-spacing: 0.0313rem;
+                letter-spacing: 0.5008px;
                 text-transform: uppercase;
                 color: $white;
-                margin-bottom: 0.625rem;
+                margin-bottom: 10px;
             }
 
             address,
             a {
                 font-size: $medium;
                 font-weight: 500;
-                letter-spacing: 0.0313rem;
+                letter-spacing: 0.5008px;
                 color: $gray;
             }
 
@@ -334,7 +334,7 @@ header {
 
             .contactNumbers {
                 @extend .flex-center-start;
-                gap: 0.625rem;
+                gap: 10px;
 
                 span {
                     color: $gray;
@@ -344,15 +344,15 @@ header {
 
             .social {
                 @extend .flex-center-start;
-                gap: 1.25rem;
+                gap: 20px;
 
                 a {
                     font-size: $h5;
                     line-height: normal;
                     color: $gray;
-                    padding: 0.25rem 0.5rem;
-                    border: 0.0625rem solid $border;
-                    border-radius: 0.25rem;
+                    padding: 4px 8px;
+                    border: 1px solid $border;
+                    border-radius: 4px;
                     display: block;
                     transition: ease-in-out 1s;
 
@@ -369,7 +369,7 @@ header {
         font-size: $h1 * 7;
         font-weight: 600;
         text-transform: uppercase;
-        letter-spacing: -0.625rem;
+        letter-spacing: -10px;
         color: $gray;
         opacity: 0.1;
         position: absolute;
@@ -395,8 +395,8 @@ header {
         mask-image: url("../media/1925.svg");
         mask-repeat: no-repeat;
         mask-size: contain;
-        max-width: 570px;
-        max-height: 250px;
+        max-width: 35.625rem;
+        max-height: 15.625rem;
 
         img {
             animation: flagAnimation 10s ease-out 0s alternate infinite none running;
@@ -414,9 +414,7 @@ header {
         gap: $commonUnit;
         background-color: $white;
         padding: $commonUnit;
-        border: $commonBorder;
         border-radius: $cardRadius / 2;
-        box-shadow: $cardShadow;
 
         img {
             margin: 0 auto;
@@ -425,6 +423,7 @@ header {
         .counterContent {
             h4,
             p {
+                line-height: normal;
                 margin: 0;
             }
             h4 {
@@ -466,7 +465,7 @@ header {
         height: 100%;
 
         .videoTitle {
-            max-width: 43.75rem;
+            max-width: 700px;
             h5,
             h2,
             p {
@@ -475,7 +474,7 @@ header {
             }
             h2 {
                 font-size: $h1;
-                letter-spacing: 0.0813rem;
+                letter-spacing: 1.3008px;
             }
             p {
                 opacity: 0.5;
@@ -487,12 +486,43 @@ header {
 // Principal Desk
 .principalDesk {
     .principalMsg {
-        @extend .flex-center;
+        @extend .flex-start-center;
         flex-direction: column;
         height: 100%;
+        position: relative;
+        .emblem {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            content: "";
+            transform: translate(-50%, -50%);
+            z-index: 0;
+            max-width: 18.75rem !important;
+            opacity: 0.1;
+        }
+
         .pgHeader {
-            max-width: 37.5rem;
             margin: 0;
+            h2 span {
+                display: block;
+            }
+            .leadContent {
+                padding-left: $commonUnit;
+                position: relative;
+                &::before {
+                    position: absolute;
+                    top: 0;
+                    left: 0;
+                    content: "";
+                    width: 5.008px;
+                    height: 100%;
+                    background-color: $tertiary;
+                }
+                p {
+                    font-weight: 500;
+                    color: $dark;
+                }
+            }
         }
     }
     img {
@@ -540,64 +570,103 @@ header {
 .accordionContainer {
     @extend .flex-center-start;
     gap: $commonUnit;
-    min-height: 80vh;
+    min-height: 75vh;
+    position: relative;
+    z-index: 1;
 
     .accordionCard {
         background: no-repeat center center/cover;
-        flex: 0.15;
+        flex: 0.2;
         position: relative;
         height: 100%;
         border-radius: $cardRadius;
         overflow: hidden;
-        // transition: all 0.6s ease-in-out;
-
-        .accordionContent {
-            @extend .flex-start-end;
-            flex-direction: column;
+        transition:
+            flex 1s ease-in-out,
+            background 1s ease-in-out;
+        cursor: pointer;
+        &::before {
             position: absolute;
             top: 0;
             left: 0;
+            content: "";
+            z-index: 1;
             width: 100%;
             height: 100%;
-            padding: $commonUnit * 2;
             background: linear-gradient(180deg, rgba($dark, 0) 0%, $dark 100%);
+        }
 
+        .accordionContent {
+            position: absolute;
+            bottom: $commonUnit * 2;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            @extend .flex-start-end;
+            flex-direction: column;
+            padding: $commonUnit * 2;
+            z-index: 2;
+
+            h3,
+            p {
+                transition:
+                    transform 0.6s ease-in-out,
+                    opacity 0.6s ease-in-out,
+                    max-height 0.6s ease-in-out;
+            }
             h3 {
-                color: $white;
-                margin-bottom: 0;
+                transform: rotate(90deg);
+                transform-origin: center top;
                 font-size: $h4;
                 white-space: nowrap;
-                transform: rotate(-90deg);
-                transform-origin: center bottom;
+                color: $white;
+                margin-bottom: 0;
             }
             p {
+                position: absolute;
                 color: $white;
+                width: 100%;
+                min-height: 5rem;
+                white-space: nowrap;
                 opacity: 0;
-                display: none;
+                margin: 0;
+                transform: translateY(5rem);
             }
         }
         &.active {
+            background-position: right;
             flex-grow: 1;
-
             .accordionContent {
-                flex-direction: column;
-
                 h3 {
                     transform: rotate(0deg);
-                    transform-origin: center bottom;
-                    width: auto;
                 }
                 p {
-                    display: block;
+                    white-space: normal;
+                    position: static;
                     opacity: 1;
-                    width: 100%;
+                    transform: translateY(0);
+                    transition:
+                        transform 0.3s ease,
+                        opacity 5s linear;
                 }
             }
         }
     }
 }
+
 // Legacy
 .legacy {
+    &:after {
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        content: "";
+        z-index: 0;
+        width: 100%;
+        height: 50%;
+        background: url(../media/university-bg.jpg) no-repeat bottom/cover fixed;
+    }
 }
 
 // news
@@ -626,7 +695,7 @@ header {
                 flex-grow: 1;
 
                 .newsThumb {
-                    $wh: 80px;
+                    $wh: 5rem;
                     width: $wh;
                     height: $wh;
                     border-radius: $cardRadius / 4;
@@ -650,7 +719,7 @@ header {
 
                 .circleBtn {
                     @extend .flex-center;
-                    $wh: 48px;
+                    $wh: 3rem;
                     width: $wh;
                     height: $wh;
                     border-radius: 50%;
@@ -701,7 +770,7 @@ header {
 
                     i {
                         display: inline-block;
-                        margin-right: 10px;
+                        margin-right: 0.625rem;
                     }
                 }
             }
@@ -773,9 +842,9 @@ header {
 // Gallery
 .gridGallery {
     display: grid;
-    grid-gap: 16px;
-    grid-template-columns: repeat(auto-fill, minmax(25rem, 1fr));
-    grid-auto-rows: 16px auto;
+    grid-gap: 1rem;
+    grid-template-columns: repeat(auto-fill, minmax(400px, 1fr));
+    grid-auto-rows: 1rem auto;
 
     figure {
         overflow: hidden;
@@ -803,7 +872,7 @@ header {
             content: "";
             z-index: 2;
             min-width: 80%;
-            padding: 1.5625rem 1.5625rem 1.5625rem 0.9375rem;
+            padding: 25px 25px 25px 15px;
             background-color: $dark;
             transform: translateX(-110%);
             transition: all 0.4s;
@@ -835,7 +904,7 @@ img.mfp-img {
     background: $primary url(../media/blue-abstract2.jpg) no-repeat fixed center/cover;
     .collaborationCard {
         background: linear-gradient(140deg, rgba($white, 0.02) 24%, rgba($white, 0.1) 100%);
-        backdrop-filter: blur(0.3125rem);
+        backdrop-filter: blur(5px);
         padding: $commonUnit;
         border-radius: $cardRadius;
 
@@ -870,11 +939,9 @@ img.mfp-img {
         flex-direction: row;
         flex-grow: 1;
         gap: $commonUnit;
-        backdrop-filter: blur(0.625rem);
-        box-shadow: $cardShadow;
 
         figure {
-            border-radius: $commonUnit;
+            border-radius: $cardRadius / 2;
             overflow: hidden;
         }
 
@@ -908,8 +975,8 @@ img.mfp-img {
         // Styles for non-latest cards
         &:not(.latest) {
             figure {
-                min-width: 20rem;
-                max-width: 20rem;
+                min-width: 320px;
+                max-width: 320px;
             }
         }
 
@@ -939,6 +1006,107 @@ img.mfp-img {
         }
     }
 }
+// Alumni
+.alumni {
+    .alumniVideoThumb {
+        position: relative;
+        background-color: $white;
+        height: 100%;
+        border: $commonBorder;
+        border-radius: $cardRadius;
+        overflow: hidden;
+        &:before {
+            content: "";
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba($color: $dark, $alpha: 0.08);
+            z-index: 1;
+        }
+        img {
+            width: 100%;
+            height: 100%;
+            display: none;
+            transition: all 0.6s linear;
+
+            &.active {
+                display: block;
+            }
+        }
+        .videoBtn {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            z-index: 2;
+        }
+    }
+    .alumniContainer {
+        @extend .flex-start-center;
+        flex-direction: column;
+        gap: $commonHalfUnit;
+        height: 100%;
+
+        .alumniCard {
+            @extend .flex-center-start;
+            gap: $commonUnit;
+            flex-grow: 1;
+            padding: $commonUnit;
+            width: 100%;
+            background-color: $white;
+            cursor: pointer;
+            border: $commonBorder;
+            border-radius: $cardRadius / 2;
+
+            .alumniImg {
+                $wh: 100px;
+                width: $wh;
+                height: $wh;
+                display: block;
+                overflow: hidden;
+                border: $commonBorder;
+                border-radius: $cardRadius / 3;
+
+                img {
+                    width: 100%;
+                    height: 100%;
+                    object-fit: cover;
+                }
+            }
+            .alumniInfo {
+                flex-grow: 1;
+
+                h3,
+                p,
+                small {
+                    line-height: normal;
+                    display: block;
+                    margin-bottom: 4px;
+                }
+                h3 {
+                    font-size: $h6;
+                }
+                small {
+                    font-size: $small;
+                    font-weight: 600;
+                    color: $primary;
+                }
+                p {
+                    font-size: $medium;
+                }
+            }
+            &:hover {
+                background-color: $dark;
+
+                .alumniInfo * {
+                    color: $white;
+                }
+            }
+        }
+    }
+}
 // Blog Details
 .blogDetails {
     .blog {
@@ -963,7 +1131,7 @@ img.mfp-img {
                         color: $dark;
                         text-align: center;
                         background-color: $light;
-                        padding: 0.125rem $commonUnit / 2;
+                        padding: 2px $commonUnit / 2;
                         border: $commonBorder;
                         border-radius: $commonUnit / 2;
 
@@ -974,7 +1142,7 @@ img.mfp-img {
                 }
             }
             figure {
-                max-height: 31.25rem;
+                max-height: 500px;
                 overflow: hidden;
                 border-radius: $commonUnit;
             }
@@ -1060,9 +1228,170 @@ img.mfp-img {
         }
     }
 }
-@media (max-width: 47.9988rem) {
+// Newsletter
+.newsletter {
+    &:after {
+        position: absolute;
+        top: 0;
+        left: 0;
+        right: 0;
+        content: "";
+        z-index: 0;
+        width: 100%;
+        height: 50%;
+        background: url(../media/blue-abstract3.jpg) no-repeat bottom/cover fixed;
+    }
+
+    .newsLetterCard {
+        background: $primary url(../media/blue-abstract3.jpg) no-repeat fixed center/cover;
+        padding: $commonUnit * 2;
+        position: relative;
+        z-index: 1;
+        border-radius: $cardRadius;
+        box-shadow: 25px 25px 0px $tertiary, -25px -25px 0px $white;
+        .newsLetterCardBody {
+            h2 {
+                font-size: $h1 + $small !important;
+            }
+            .input-group {
+                flex-direction: column;
+                gap: $commonHalfUnit;
+                input,
+                .btn {
+                    flex-grow: 1;
+                    width: 100%;
+                    min-height: 45px;
+                    border-radius: 4px !important;
+                }
+            }
+        }
+        
+    }
+}
+//   Footer {
+footer {
+    background: $dark;
+    position: relative;
+    // &::after {
+    //     position: absolute;
+    //     top: 0;
+    //     left: 0;
+    //     bottom: 0;
+    //     content: "";
+    //     z-index: 1;
+    //     width: 100%;
+    //     height: 100%;
+    //     background: url(../media/footer-bg.jpg) no-repeat fixed center/cover;
+    //     mix-blend-mode: luminosity;
+    //     opacity: 0.1;
+    // }
+    .footerContent {
+        padding: 50px 50px 0;
+
+        .footerCard {
+            position: relative;
+            z-index: 2;
+            padding: $commonUnit;
+            height: 100%;
+
+            .footerLogo {
+                display: flex;
+                height: 100%;
+
+                img {
+                    max-width: 150px !important;
+                    margin: auto;
+                }
+            }
+
+            h6 {
+                font-size: $h5;
+                text-transform: capitalize;
+                color: $white;
+                margin-bottom: $commonUnit;
+                display: inline-block;
+
+                &::after {
+                    position: absolute;
+                    bottom: -$commonUnit;
+                    left: 0;
+                    width: 100%;
+                    height: 2px;
+                    content: "";
+                    z-index: 2;
+                    background: url(../media/stroke.svg) no-repeat;
+                }
+            }
+
+            p,
+            a,
+            span {
+                font-size: $medium;
+                color: $white;
+                margin-bottom: commonUnit / 2;
+                display: block;
+            }
+            a:hover {
+                color: $tertiary;
+            }
+            .contactChip {
+                margin-bottom: $commonUnit;
+                h5 {
+                    font-size: $h5;
+                    color: $white;
+                    display: block;
+                    margin-bottom: $commonUnit / 3;
+                }
+                span {
+                    color: $white;
+                    margin-bottom: 0;
+                }
+                p,
+                a {
+                    margin: 0;
+                }
+            }
+        }
+    }
+    .copyright {
+        font-size: $medium;
+        color: $white;
+        position: relative;
+        z-index: 4;
+        background: linear-gradient(
+            132.78deg,
+            rgba($color: $white, $alpha: 0.02) 0%,
+            rgba($color: $white, $alpha: 0.02) 100%
+        );
+        backdrop-filter: blur(commonUnit / 2);
+        padding: $commonUnit;
+        border-top: 1px solid rgba($color: $white, $alpha: 0.1);
+
+        .copyrightContent {
+            @extend .flex-center-between;
+            flex-wrap: wrap;
+            p {
+                font-size: $medium;
+                color: $white;
+                margin: 0;
+            }
+            a {
+                color: $white;
+                &:hover {
+                    color: $tertiary;
+                }
+            }
+            .copyrightLinks {
+                @extend .flex-center-start;
+                flex-wrap: wrap;
+                gap: commonUnit / 2;
+            }
+        }
+    }
+}
+@media (max-width: 767.9808px) {
     // Grid Gallery
     .gridGallery {
-        grid-template-columns: repeat(auto-fill, minmax(15.625rem, 1fr)) !important;
+        grid-template-columns: repeat(auto-fill, minmax(250px, 1fr)) !important;
     }
 }

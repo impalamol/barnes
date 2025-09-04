@@ -16,7 +16,7 @@ html {
 
 body {
     font-family: "Manrope", sans-serif;
-    font-size: $large;
+    font-size: $xLarge;
     font-weight: 500;
     font-style: normal;
     line-height: 2;
@@ -57,7 +57,7 @@ h3,
 h4,
 h5,
 h6 {
-    font-family: "DM Sans", sans-serif;
+    // font-family: "DM Sans", sans-serif;
     font-style: normal;
     font-optical-sizing: auto;
     font-weight: 700;
@@ -148,15 +148,15 @@ input[type="number"] {
         }
 
         &:before {
-            border-left-width: 0.1875rem;
-            border-top-width: 0.1875rem;
+            border-left-width: 0.125rem;
+            border-top-width: 0.125rem;
             left: -0.3125rem;
             top: -0.3125rem;
         }
 
         &:after {
-            border-bottom-width: 0.1875rem;
-            border-right-width: 0.1875rem;
+            border-bottom-width: 0.125rem;
+            border-right-width: 0.125rem;
             bottom: -0.3125rem;
             right: -0.3125rem;
         }
@@ -170,7 +170,7 @@ input[type="number"] {
         &:hover {
             &:before,
             &:after {
-                border-color: $dark;
+                border-color: darken($primary, 15%);
             }
         }
     }
@@ -411,7 +411,7 @@ section {
         @extend .flex-start;
         flex-direction: column;
         flex-grow: 1;
-        max-width: 50rem;
+        max-width: 45rem;
 
         .pageSection {
             font-size: $large;
@@ -469,7 +469,6 @@ section {
         }
     }
     p {
-        font-size: $large;
         margin: 0;
     }
 }
