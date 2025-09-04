@@ -19,20 +19,25 @@
                                 Address
                             </h5>
                             <span>
-                                1st floor, KT industrial park 2, KT legend, building 5, serial no 15, KT
-                                empire waliv vasai (E) - 401208, Maharashtra, India
+                                Deolali, Air force station road, Maharashtra, 422401, India
                             </span>
                         </div>
                         <div class="contactChip">
                             <h5>
                                 <i class="ph-duotone ph-phone"></i>
-                                Contact
+                               For Admission
                             </h5>
                             <span class="phoneSet d-flex gap-2">
-                                <a href="tel:+919607936627">+91 9607 9366 27</a>
-                                <a href="tel:+919607936628"> / 28</a>
-                                <a href="tel:+919607936629"> / 29</a>
-                                <a href="tel:+919607936630"> / 30</a>
+                                <a href="tel:+917888092255">78880 92255</a>
+                            </span>
+                        </div>
+                        <div class="contactChip">
+                            <h5>
+                                <i class="ph-duotone ph-phone"></i>
+                               Office
+                            </h5>
+                            <span class="phoneSet d-flex gap-2">
+                                <a href="tel:02532497194">0253 2497194</a>
                             </span>
                         </div>
                         <div class="contactChip">
@@ -41,7 +46,7 @@
                                 Email
                             </h5>
                             <a href="mailto:info@chillmed.com">
-                                <a href="mailto:marketing@shanti-instruments.com">marketing@shanti-instruments.com</a>
+                                <a href="mailto:administrator@barnesschool.in">administrator@barnesschool.in</a>
                             </a>
                         </div>
                     </div>
@@ -53,11 +58,12 @@
                         <h6>Navigation</h6>
                         <ul class="list-unstyled">
                             <li><a href="index.php">Home</a></li>
-                            <li><a href="products.php">Products</a></li>
-                            <li><a href="about-us.php">About Us</a></li>
-                            <li><a href="blogs.php">Blogs</a></li>
-                            <li><a href="careers.php">Careers</a></li>
-                            <li><a href="contact-us.php">Contact Us</a></li>
+                            <li><a href="#">About Us</a></li>
+                            <li><a href="#">Academics</a></li>
+                            <li><a href="#">Magazines</a></li>
+                            <li><a href="#">Blogs</a></li>
+                            <li><a href="#">Careers</a></li>
+                            <li><a href="#">Press Notes</a></li>
                         </ul>
                     </div>
                 </div>
@@ -67,8 +73,11 @@
                     <div class="footerCard">
                         <h6>Support</h6>
                         <ul class="list-unstyled">
-                            <li><a href="#">Privacy Policy</a></li>
-                            <li><a href="#">Terms of Use</a></li>
+                            <li><a href="contact-us.php">Contact Us</a></li>
+                            <li><a href="#">Administration</a></li>
+                            <li><a href="#">Section Heads</a></li>
+                            <li><a href="#">School Visit</a></li>
+                            <li><a href="#">Alumni</a></li>
                         </ul>
                     </div>
                 </div>
@@ -79,7 +88,7 @@
         <div class="container">
             <div class="row">
                 <div class="copyrightContent">
-                    <p>&copy; <span id="year"></span> Shanti Instruments. All Rights Reserved.</p>
+                    <p>&copy; <span id="year"></span> © Barnes. All Rights Reserved./p>
                     <div class="copyrightLinks">
                         <p>Designed & Developed By <a href="https://webcipher.in/" target="_blank">Webcipher
                                 Technologies</a></p>
