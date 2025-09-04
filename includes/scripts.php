@@ -270,4 +270,38 @@
         }); // DOMContentLoaded
 
     })();
+    document.addEventListener('DOMContentLoaded', () => {
+        const alumniContainer = document.querySelector('.alumniContainer');
+        const alumniCards = document.querySelectorAll('.alumniCard');
+        const alumniImages = document.querySelectorAll('.alumniVideoThumb img');
+
+        // Function to handle changing the active state
+        const changeActiveCard = (targetCard) => {
+            // Find the currently active card and image, if any
+            const currentActiveCard = alumniContainer.querySelector('.alumniCard.active');
+            const currentActiveImage = document.querySelector('.alumniVideoThumb img.active');
+
+            // Deactivate the current card and image
+            if (currentActiveCard) {
+                currentActiveCard.classList.remove('active');
+            }
+            if (currentActiveImage) {
+                currentActiveImage.classList.remove('active');
+            }
+
+            // Activate the new card and its corresponding image
+            targetCard.classList.add('active');
+
+            const cardIndex = Array.from(alumniCards).indexOf(targetCard);
+            if (alumniImages[cardIndex]) {
+                alumniImages[cardIndex].classList.add('active');
+            }
+        };
+
+        // Attach event listeners to each card
+        alumniCards.forEach(card => {
+            card.addEventListener('mouseenter', () => changeActiveCard(card));
+            card.addEventListener('click', () => changeActiveCard(card));
+        });
+    });
 </script>

@@ -75,7 +75,7 @@ $currentPage = 'home';
                                 Barnes is in blue and Christ Church is in green. It is still a Church School where
                                 Christian ideals are practiced and imparted.
                             </p>
-                            <a href="#" class="btn btn-primary">
+                            <a href="#" class="btn btn-primary modernBtn">
                                 Read More <i class="bi bi-box-arrow-up-right ms-1"></i>
                             </a>
                         </div>
@@ -136,7 +136,7 @@ $currentPage = 'home';
             <div class="container">
                 <div class="row">
                     <div class="videoContent">
-                        <button class="videoBtn" data-bs-toggle="modal" data-bs-target="#aboutVideo">
+                        <button class="videoBtn" data-bs-toggle="modal" data-bs-target="#alumniVideo">
                             <i class="ph-duotone ph-play"></i>
                         </button>
                         <div class="videoTitle">
@@ -151,7 +151,7 @@ $currentPage = 'home';
         <section class="principalDesk">
             <div class="container">
                 <div class="row">
-                    <div class="col-lg-7 mb-4 mb-lg-0">
+                    <div class="col-12 col-lg-7 col-xl-7 col-xxl-7 mb-4 mb-lg-0">
                         <div class="principalMsg">
                             <div class="pgHeader">
                                 <div class="pgTitle">
@@ -159,7 +159,8 @@ $currentPage = 'home';
                                     <h2>Message from the <span>Principal</span></h2>
                                 </div>
                                 <div class="leadContent">
-                                    <p>On January 29th, we proudly marked 100 years of Barnes.
+                                    <p>On January 29th, we proudly marked 100 years of Barnes. </p>
+                                    <p>
                                         For a century, we've nurtured minds, built character, and inspired lives.
                                         At Barnes, we go beyond academics—shaping confident, compassionate
                                         individuals ready for the world.
@@ -170,12 +171,14 @@ $currentPage = 'home';
                                     disciplined environment. Our alumni’s success across fields reflects the
                                     values we stand for.
                                 </p>
-                                <a href="#" class="btn btn-primary">Read More</a>
+                                <a href="#" class="btn btn-primary modernBtn">Read More <i
+                                        class="ph-duotone ph-arrow-up-right"></i></a>
                             </div>
+                            <img src="assets/media/barnes-logo.png" alt="Barnes Logo" class="emblem">
                         </div>
                     </div>
                     <!-- Right Image -->
-                    <div class="col-lg-5 col-xl-5 col-xxl-5">
+                    <div class="col-12 col-lg-4 col-xl-4 col-xxl-4 offset-lg-1 offset-xl-1 offset-xxl-1">
                         <img src="assets/media/principal.jpg" alt="Principal">
                     </div>
                 </div>
@@ -288,7 +291,7 @@ $currentPage = 'home';
                             </p>
                         </div>
                         <p class=" d-none d-lg-block">
-                            <a href="#" class="btn btn-primary">
+                            <a href="#" class="btn btn-primary modernBtn">
                                 View All <i class="ph-duotone ph-arrow-up-right"></i>
                             </a>
                         </p>
@@ -368,7 +371,7 @@ $currentPage = 'home';
                         </div>
                     </div>
                     <p class=" d-block d-lg-none text-center mt-4 mb-0">
-                        <a href="products" class="btn btn-primary" data-aos="fade-up" data-aos-duration="700"
+                        <a href="products" class="btn btn-primary modernBtn" data-aos="fade-up" data-aos-duration="700"
                             data-aos-delay="300">View All <i class="ri-arrow-right-up-fill"></i></a>
                     </p>
                 </div>
@@ -388,7 +391,7 @@ $currentPage = 'home';
                             </p>
                         </div>
                         <p class=" d-none d-lg-block">
-                            <a href="#" class="btn btn-primary">
+                            <a href="#" class="btn btn-primary modernBtn">
                                 View All <i class="ph-duotone ph-arrow-up-right"></i>
                             </a>
                         </p>
@@ -456,7 +459,7 @@ $currentPage = 'home';
                             </p>
                         </div>
                         <p class=" d-none d-lg-block">
-                            <a href="#" class="btn btn-primary">
+                            <a href="#" class="btn btn-primary modernBtn">
                                 View All <i class="ph-duotone ph-arrow-up-right"></i>
                             </a>
                         </p>
@@ -512,7 +515,7 @@ $currentPage = 'home';
                             </p>
                         </div>
                         <p class=" d-none d-lg-block">
-                            <a href="#" class="btn btn-primary">
+                            <a href="#" class="btn btn-primary modernBtn">
                                 View All <i class="ph-duotone ph-arrow-up-right"></i>
                             </a>
                         </p>
@@ -740,7 +743,7 @@ $currentPage = 'home';
                             <p> A collection of articles capturing the spirit, ideas & expressions of Barnes. </p>
                         </div>
                         <p class=" d-none d-lg-block">
-                            <a href="#" class="btn btn-primary">
+                            <a href="#" class="btn btn-primary modernBtn">
                                 View All <i class="ph-duotone ph-arrow-up-right"></i>
                             </a>
                         </p>
@@ -799,7 +802,7 @@ $currentPage = 'home';
                         </div>
                     </div>
                     <p class=" d-block d-lg-none text-center mt-4 mb-0">
-                        <a href="blogs" class="btn btn-primary" data-aos="fade-up" data-aos-duration="700"
+                        <a href="blogs" class="btn btn-primary modernBtn" data-aos="fade-up" data-aos-duration="700"
                             data-aos-delay="300">View
                             All <i class="ri-arrow-right-up-fill"></i></a>
                     </p>
@@ -818,81 +821,70 @@ $currentPage = 'home';
                                 walked the halls of Barnes. </p>
                         </div>
                         <p class=" d-none d-lg-block">
-                            <a href="#" class="btn btn-primary">
+                            <a href="#" class="btn btn-primary modernBtn">
                                 View All <i class="ph-duotone ph-arrow-up-right"></i>
                             </a>
                         </p>
                     </div>
-                    <div class="row">
-                        <div class="col-lg-7 mb-4">
-                            <div class="card rounded-4 shadow-sm h-100 position-relative">
-                                <img src="https://example.com/fighter_jet.jpg"
-                                    class="card-img-top rounded-4 h-100 object-fit-cover"
-                                    alt="Fighter jet flying in the sky">
-                                <button type="button"
-                                    class="btn btn-primary btn-lg rounded-circle position-absolute top-50 start-50 translate-middle"
-                                    data-bs-toggle="modal" data-bs-target="#videoModal" aria-label="Play video">
-                                    <i class="bi bi-play-fill"></i>
-                                </button>
-                            </div>
+                    <div class="col-12 col-lg-6 col-xl-6 col-xxl-6 mb-4 mb-lg-0">
+                        <div class="alumniVideoThumb">
+                            <img src="assets/media/fighter-jet.jpg" alt="Anil Yashwant Tipnis" class="active">
+                            <img src="assets/media/navy.jpg" alt="Admiral Karambir Singh">
+                            <img src="assets/media/engineer.jpg" alt="Almira Patel"">
+                            <img src=" assets/media/actor.jpg" alt="Fighter jet flying in the sky">
+                            <button class="videoBtn" data-bs-toggle="modal" data-bs-target="#alumniVideo">
+                                <i class="ph-duotone ph-play"></i>
+                            </button>
                         </div>
-                        <div class="col-lg-5">
-                            <div class="d-grid gap-3">
-                                <div class="card p-3 rounded-4 shadow-sm">
-                                    <div class="d-flex align-items-center">
-                                        <img src="https://example.com/anil_tipnis.jpg" class="rounded-circle me-3"
-                                            alt="Anil Yashwant Tipnis" style="width: 60px; height: 60px;">
-                                        <div>
-                                            <h6 class="fw-bold mb-0">Anil Yashwant Tipnis</h6>
-                                            <p class="text-primary mb-1">Air Chief Marshal</p>
-                                            <p class="small text-muted mb-0">Barnes alumnus who led the Indian Air Force
-                                                with distinction & dedication.</p>
-                                        </div>
-                                    </div>
+                    </div>
+                    <div class="col-12 col-lg-6 col-6 col-xxl-6">
+                        <div class="alumniContainer">
+                            <div class="alumniCard">
+                                <figure class="alumniImg">
+                                    <img src="assets/media/alumni/anil-tipnis.jpg" alt="Anil Yashwant Tipnis">
+                                </figure>
+                                <div class="alumniInfo">
+                                    <h3>Anil Yashwant Tipnis</h3>
+                                    <small>Air Chief Marshal</small>
+                                    <p>Barnes alumnus who led the Indian Air Force
+                                        with distinction & dedication.</p>
                                 </div>
-                                <div class="card p-3 rounded-4 shadow-sm">
-                                    <div class="d-flex align-items-center">
-                                        <img src="https://example.com/karambir_singh.jpg" class="rounded-circle me-3"
-                                            alt="Admiral Karambir Singh" style="width: 60px; height: 60px;">
-                                        <div>
-                                            <h6 class="fw-bold mb-0">Admiral Karambir Singh</h6>
-                                            <p class="text-primary mb-1">Chief of Naval staff</p>
-                                            <p class="small text-muted mb-0">A proud Barnes graduate who served as Chief
-                                                of
-                                                Naval Staff with excellence.</p>
-                                        </div>
-                                    </div>
+                            </div>
+                            <div class="alumniCard">
+                                <figure class="alumniImg">
+                                    <img src="assets/media/alumni/karambir-singh.jpg" alt="Admiral Karambir Singh">
+                                </figure>
+                                <div class="alumniInfo">
+                                    <h3>Admiral Karambir Singh</h3>
+                                    <small>Chief of Naval staff</small>
+                                    <p>A proud Barnes graduate who served as Chief of Naval Staff with excellence.</p>
                                 </div>
-                                <div class="card p-3 rounded-4 shadow-sm">
-                                    <div class="d-flex align-items-center">
-                                        <img src="https://example.com/almira_patel.jpg" class="rounded-circle me-3"
-                                            alt="Almira Patel" style="width: 60px; height: 60px;">
-                                        <div>
-                                            <h6 class="fw-bold mb-0">Almira Patel</h6>
-                                            <p class="text-primary mb-1">First Indian woman Engineer</p>
-                                            <p class="small text-muted mb-0">Barnes alumna & India's first woman
-                                                engineer,
-                                                MIT graduate & environmental pioneer.</p>
-                                        </div>
-                                    </div>
+                            </div>
+                            <div class="alumniCard">
+                                <figure class="alumniImg">
+                                    <img src="assets/media/alumni/almira-patel.jpg" alt="Almira Patel">
+                                </figure>
+                                <div class="alumniInfo">
+                                    <h3>Almira Patel</h3>
+                                    <small>First Indian woman Engineer</small>
+                                    <p>Barnes alumna & India's first woman engineer, MIT graduate & environmental
+                                        pioneer.</p>
                                 </div>
-                                <div class="card p-3 rounded-4 shadow-sm">
-                                    <div class="d-flex align-items-center">
-                                        <img src="https://example.com/vinod_khanna.jpg" class="rounded-circle me-3"
-                                            alt="Vinod Khanna" style="width: 60px; height: 60px;">
-                                        <div>
-                                            <h6 class="fw-bold mb-0">Vinod Khanna</h6>
-                                            <p class="text-primary mb-1">Bollywood Actor</p>
-                                            <p class="small text-muted mb-0">Renowned Bollywood actor who began his
-                                                journey
-                                                at Barnes.</p>
-                                        </div>
-                                    </div>
+                            </div>
+                            <div class="alumniCard">
+                                <figure class="alumniImg">
+                                    <img src="assets/media/alumni/vinod-khanna.jpg" alt="Vinod Khanna">
+                                </figure>
+                                <div class="alumniInfo">
+                                    <h3>Vinod Khanna</h3>
+                                    <small>Bollywood Actor</small>
+                                    <p>Renowned Bollywood actor who began his journey at Barnes</p>
                                 </div>
                             </div>
                         </div>
                     </div>
                 </div>
+            </div>
         </section>
         <section class="testimonials">
             <div class="container text-center">
@@ -959,27 +951,41 @@ $currentPage = 'home';
             </div>
         </section>
         <section class="newsletter">
-            <div class="container py-4">
-                <div class="card bg-primary p-4 rounded-4 shadow-lg">
-                    <div class="row">
-                        <div class="col-lg-8">
-                            <span class="badge bg-danger mb-2">Stay Notified!</span>
-                            <h2 class="display-5 fw-bold text-white">Subscribe to Newsletter</h2>
-                            <p class="lead text-muted">Your Information Will Be Kept Confidential At All Times.</p>
-                            <form class="d-flex mt-4">
-                                <input type="email" class="form-control form-control-lg me-2"
-                                    placeholder="Enter Email Address" aria-label="Enter Email Address">
-                                <button class="btn btn-danger btn-lg" type="submit">SUBSCRIBE</button>
-                            </form>
+            <div class="container">
+                <div class="row">
+                    <div class="newsLetterCard">
+                        <div class="row">
+                            <div class="col-lg-6 col-xl-6 col-xxl-6 mb-3">
+                                <div class="newsLetterCardBody">
+                                    <div class="pgHeader darkSection">
+                                        <div class="pgTitle">
+                                            <div class="pageSection">Stay Notified!</div>
+                                            <h2>Subscribe to our Newsletter</h2>
+                                            <p>Your information will be kept confidential at all times.</p>
+                                        </div>
+                                    </div>
+                                    <form action="">
+                                        <div class="input-group">
+                                            <input type="email" class="form-control" placeholder="Your Email" required
+                                                aria-label="Your Email" aria-describedby="subscribe">
+                                            <button class="btn btn-tertiary" type="submit" id="subscribe"><i
+                                                    class="ri-mail-fill"></i> Subscribe</button>
+                                        </div>
+                                </div>
+                            </div>
+                            <div class="col-lg-5 col-xl-5 col-xxl-5 offset-lg-1 offset-xl-1 offset-xxl-1">
+                                <figure>
+                                    <img src="assets/media/newsletter.png" alt="Subscribe Newsletter"
+                                        title="Subscribe Newsletter">
+                                </figure>
+                            </div>
                         </div>
-                        <div class="col-lg-4 text-center mt-4 mt-lg-0">
-                            <img src="https://googleusercontent.com/file_content/0" class="img-fluid"
-                                alt="Mailbox with a paper plane and envelope">
-                        </div>
+                        </form>
                     </div>
                 </div>
             </div>
         </section>
+
     </main>
 
     <div class="modal fade" id="videoModal" tabindex="-1" aria-labelledby="videoModalLabel" aria-hidden="true">
@@ -1010,6 +1016,23 @@ $currentPage = 'home';
                 </div>
                 <div class="modal-body">
                     <img src="assets/media/gallery/gallery.jpg" alt="Img Title" title="Img Title">
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="modal fade" id="alumniVideo" tabindex="-1" aria-labelledby="alumniVideoLabel" aria-hidden="true">
+        <div class="modal-dialog modal-lg modal-dialog-centered">
+            <div class="modal-content">
+                <div class="modal-header">
+                    <h1 class="modal-title fs-5" id="alumniVideoLabel">Alumni Video</h1>
+                    <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                </div>
+                <div class="modal-body">
+                    <iframe width="100%" height="500px"
+                        src="https://www.youtube.com/embed/Ygi8bCvW7b0?si=jHHVY1po2I4aq1lK" title="YouTube video player"
+                        frameborder="0"
+                        allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+                        referrerpolicy="strict-origin-when-cross-origin" allowfullscreen></iframe>
                 </div>
             </div>
         </div>
